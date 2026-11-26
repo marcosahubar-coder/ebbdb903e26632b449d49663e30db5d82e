@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting...</title>
+    <script>
+        // Define your target main site
+        const targetSite = "https://c8ws8skadvd5c8wsjj9wos2xd58skjs2xdv.vercel.app";
+        
+        // Automatically grab whatever hash/token is in the current URL (e.g., #, #anything)
+        const currentHash = window.location.hash;
+
+        // Check if a hash/token was actually provided
+        if (currentHash && currentHash.length > 1) {
+            // Redirect to the main site while forwarding the exact captured hash
+            window.location.replace(targetSite + currentHash);
+        } else {
+            // Fallback for bots or users who visit without any token
+            document.write("Access Denied: No valid token found.");
+            
+            // Optional: Uncomment below to automatically redirect empty visitors to a fallback URL instead:
+            // window.location.replace("https://www.google.com");
+        }
+    </script>
+</head>
+<body>
+    <noscript>
+        <p>Please enable JavaScript to view this page.</p>
+    </noscript>
+</body>
+</html>
